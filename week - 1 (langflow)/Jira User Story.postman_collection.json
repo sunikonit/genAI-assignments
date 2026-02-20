@@ -1,0 +1,164 @@
+{
+  "info": {
+    "_postman_id": "2819937b-70ed-4cf5-a90b-14bf27a97a16",
+    "name": "Jira User Story",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50104192",
+    "_collection_link": "https://go.postman.co/collection/50104192-2819937b-70ed-4cf5-a90b-14bf27a97a16?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "fetch user stories",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "",
+            "value": "",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"jql\": \"key = \\\"HEAL-11\\\"\",\r\n    \"fields\": [\r\n        \"key\",\r\n        \"summary\",\r\n        \"description\",\r\n        \"status\",\r\n        \"reporter\"\r\n    ],\r\n    \"maxResults\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://sunikonit.atlassian.net/rest/api/3/search/jql",
+          "protocol": "https",
+          "host": [
+            "sunikonit",
+            "atlassian",
+            "net"
+          ],
+          "path": [
+            "rest",
+            "api",
+            "3",
+            "search",
+            "jql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "fetch test case generator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "sk-H7-imOarq_Mlv8GxbYPVKtSmcK1WiLcSD58vG6Qc7S4",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"output_type\": \"chat\",\r\n    \"input_type\": \"chat\",\r\n    \"input_value\": \"generate test cases for UPI fund transfer\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:7860/api/v1/run/694dbf11-b072-497d-9cfd-aad3e075ac3d",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7860",
+          "path": [
+            "api",
+            "v1",
+            "run",
+            "694dbf11-b072-497d-9cfd-aad3e075ac3d"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "fetch document reader customized",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "sk-H7-imOarq_Mlv8GxbYPVKtSmcK1WiLcSD58vG6Qc7S4",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"output_type\": \"chat\",\r\n    \"input_type\": \"chat\",\r\n    \"input_value\": \"fetch me the invoice details\",\r\n    \"tweaks\": {\r\n        \"File-GzGWk\": {\r\n            \"path\": [\r\n                \"C:\\\\Users\\\\sures\\\\Downloads\\\\fake invoice.pdf\"\r\n            ]\r\n        },\r\n        \"Prompt Template-v3aE5\": {\r\n            \"template\": \"{Document}\\n\\nanswer the user's questions based on the given document\"\r\n        },\r\n        \"GroqModel-zBNJc\": {\r\n            \"api_key\": \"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\",\r\n            \"model_name\": \"meta-llama/llama-4-maverick-17b-128e-instruct\",\r\n            \"temperature\": 0.1\r\n        }\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:7860/api/v1/run/032e0c74-d3a9-4675-92d7-d484084d8d4f",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "7860",
+          "path": [
+            "api",
+            "v1",
+            "run",
+            "032e0c74-d3a9-4675-92d7-d484084d8d4f"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "ATATT3xFfGF04Wj95K65YvseCHFl3so5jATA69p31HbAsMPUSbsGBE2VqhUZ3BGr93lcdyhAGIwK7HEit2yqlULGmCril1KZG5c8l218hfBXmsACvBZkX8RZyEVy7qMLNcsRUTAZHUNhq5NaJhmoJn0xCS4pe8G5M66u5Q_mMjbK4rT_tFkWcPg=15ED8CF8",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "sahoo.sunit.1353@gmail.com",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
